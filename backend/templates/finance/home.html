@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Home - Finance{% endblock %}
+{% block head_scripts %}<script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>{% endblock %}
+{% block content %}
+  <div class="grid md:grid-cols-3 gap-4 mb-6">
+    <div class="p-4 rounded-xl shadow bg-white">
+      <p class="text-sm text-gray-500">Receitas</p><p id="income" class="text-2xl font-bold">R$ 0,00</p>
+    </div>
+    <div class="p-4 rounded-xl shadow bg-white">
+      <p class="text-sm text-gray-500">Despesas</p><p id="expense" class="text-2xl font-bold">R$ 0,00</p>
+    </div>
+    <div class="p-4 rounded-xl shadow bg-white">
+      <p class="text-sm text-gray-500">Saldo</p><p id="balance" class="text-2xl font-bold">R$ 0,00</p>
+    </div>
+  </div>
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="p-4 bg-white rounded-xl shadow">
+      <h2 class="font-semibold mb-2">Gastos por categoria</h2>
+      <div id="pie" class="w-full h-[360px]"></div>
+    </div>
+    <div class="p-4 bg-white rounded-xl shadow">
+      <h2 class="font-semibold mb-2">Receitas x Despesas (mensal)</h2>
+      <div id="line" class="w-full h-[360px]"></div>
+    </div>
+  </div>
+{% endblock %}
+{% block body_scripts %}
+  <script src="/static/finance/js/api.js"></script>
+  <script src="/static/finance/js/summary.js"></script>
+{% endblock %}

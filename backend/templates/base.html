@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Finance{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  {% block head_scripts %}{% endblock %}
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-white shadow p-3 flex gap-4 items-center">
+    <a href="/finance/home/" class="font-semibold">Finanças</a>
+    <a href="/finance/transactions/">Transações</a>
+    <div class="ml-auto flex items-center gap-4">
+      <span class="text-sm text-gray-600">Olá, {{ request.user.username }}</span>
+      <a href="/accounts/logout/" class="text-sm text-red-600">Sair</a>
+    </div>
+  </nav>
+  <main class="p-6">
+    {% block content %}{% endblock %}
+  </main>
+  {% block body_scripts %}{% endblock %}
+</body>
+</html>
